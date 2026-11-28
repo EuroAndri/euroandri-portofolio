@@ -1,8 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('menampilkan identitas dan navigasi utama', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  expect(
+    screen.getByRole('heading', { level: 1, name: /euro andri setiawan/i })
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole('navigation', { name: /navigasi utama/i })
+  ).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /lihat project/i })).toBeInTheDocument();
 });

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
@@ -9,17 +9,24 @@ import Projects from './Projects';
 import Skills from './Skills';
 import Education from './Education';
 import Contact from './Contact';
+import Footer from './Footer';
 
 function App() {
   useEffect(() => {
-    AOS.init({ duration: 1000, once: true });
+    if (
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    AOS.init({ duration: 800, once: true, offset: 60 });
   }, []);
 
   return (
-    <div className="font-sans bg-black text-white">
-
+    <div className="min-h-screen bg-ink text-white">
       <Navbar />
-      <main className="pt-20">
+      <main>
         <Home />
         <About />
         <Projects />
@@ -27,6 +34,7 @@ function App() {
         <Education />
         <Contact />
       </main>
+      <Footer />
     </div>
   );
 }
