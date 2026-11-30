@@ -2,7 +2,24 @@ import { useEffect, useState } from 'react';
 
 const projectData = [
   { name: 'Laundry App', prefix: 'laundry', count: 6 },
-  { name: 'Ecommerce', prefix: 'ecommerce', count: 6 },
+  {
+    name: 'Aplikasi Mobile Rental PS Neon',
+    prefix: 'rentalpsneon',
+    count: 10,
+    aspect: 'aspect-[9/16]',
+    labels: [
+      'Halaman Mulai Rental',
+      'Pilih Jenis dan Mode Rental',
+      'Daftar Transaksi Berjalan',
+      'Detail Transaksi dan Timer',
+      'Data Penyewa',
+      'Form Tambah Penyewa',
+      'Data PlayStation',
+      'Form Tambah PlayStation',
+      'Laporan Pendapatan',
+      'Backup dan Restore Data',
+    ],
+  },
   { name: 'Siasat', prefix: 'siasat', count: 6 },
   { name: 'Toko Cat', prefix: 'tokocat', count: 6 },
 ];
@@ -44,7 +61,7 @@ const Projects = () => {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {Array.from({ length: project.count }, (_, i) => {
                 const src = `/images/${project.prefix}${i + 1}.png`;
-                const alt = `${project.name} tampilan ${i + 1}`;
+                const alt = project.labels?.[i] ?? `${project.name} tampilan ${i + 1}`;
 
                 return (
                   <button
@@ -54,7 +71,7 @@ const Projects = () => {
                     className="group surface overflow-hidden bg-[#0a0a0a] p-0 transition hover:-translate-y-1 hover:border-cyan-400/40 hover:shadow-glow"
                     aria-label={`Perbesar ${alt}`}
                   >
-                    <div className="aspect-[4/3] w-full overflow-hidden">
+                    <div className={`${project.aspect ?? 'aspect-[4/3]'} w-full overflow-hidden`}>
                       <img
                         src={src}
                         alt={alt}
