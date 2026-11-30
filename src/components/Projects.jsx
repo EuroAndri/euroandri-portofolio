@@ -5,9 +5,10 @@ const projectData = [
   {
     name: 'Aplikasi Mobile Rental PS Neon',
     prefix: 'rentalpsneon',
-    count: 10,
+    count: 11,
     aspect: 'aspect-[9/16]',
     labels: [
+      'Tampilan Awal Aplikasi',
       'Halaman Mulai Rental',
       'Pilih Jenis dan Mode Rental',
       'Daftar Transaksi Berjalan',
